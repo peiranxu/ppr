@@ -1,4 +1,4 @@
-# Hybrid Reward Normalization for Non-Verifiable Search Process Supervision
+# (ICML preview) Hybrid Reward Normalization for Non-Verifiable Search Process Supervision
 
 ## 📖 Overview
 <p align="center">
@@ -25,7 +25,7 @@ conda activate rl_search
 pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cu121
 pip install vllm==0.6.3
 
-# verl
+# verl (for rollout)
 pip install -e .
 
 # flash attention 2
@@ -36,8 +36,8 @@ pip install wandb
 pip install pyserini
 pip install https://github.com/kyamagu/faiss-wheels/releases/download/v1.7.3/faiss_gpu-1.7.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 
-# sglang for reward model serving
-# We recommend create a new environment with torch>=2.6 to install sglang, as using current environment may have package conflicts.
+# sglang (for reward model serving)
+## We recommend create a new environment with torch>=2.6 to install sglang, as using current environment forked from search-r1 may have package conflicts.
 pip install sglang[all]
 ```
 
