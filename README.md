@@ -1,4 +1,4 @@
-# (ICML preview) Hybrid Reward Normalization for Non-Verifiable Search Process Supervision
+# (NeurIPS preview) Hybrid Reward Normalization for Non-Verifiable Search Process Supervision
 
 ## 📖 Overview
 <p align="center">
@@ -75,6 +75,10 @@ bash retrieval_launch.sh
 conda activate rl_search
 bash examples/train_3b.sh
 ```
+
+More: 
+1. We also conducted experiements on Qwen2.5-14B for scaling PPR, the recommendation is 8 to 16 GPUs to run the pipelines.
+2. The NVProcessbench and calculator-use agent task will be open-sourced soon.
 
 ## Performance
 #### Main Results
