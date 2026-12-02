@@ -170,6 +170,8 @@ class RewardManager():
                         rollout_results.append(rollout_result)
                     prompt_str_per_turn = prompt_str_per_turn + response_str_per_turn
                     response_str += response_str_per_turn
+            else:
+                response_str = self.tokenizer.decode(valid_response_ids)
 
             sequences_str = prompt_str + response_str
             
@@ -194,7 +196,7 @@ class RewardManager():
         # Process process reward if enabled
         if self.process_reward_enable:
             print(f"Trigger process reward model in {len(rollout_results)} conversations")
-            total_ppr_count, valid_ppr_count = self._process_single_process_reward_per_turn_batch(rollout_results, reward_tensor)
+            total_ppr_count, valid_ppr_count = self._process_reward_per_turn_batch(rollout_results, reward_tensor)
 
             # Apply process reward optimizations if enabled
             if self.process_reward_config.renorm:
@@ -304,8 +306,7 @@ def main_task(config):
                             process_reward_config=config.process_reward_config)
 
     # Note that we always use function-based RM for validation
-    val_reward_fn = RewardManager(tokenizer=tokenizer, num_examine=1, include_llm_judge_score=config.llm_as_judge.include_score_val, 
-                            process_reward_enable=False)
+    val_reward_fn = RewardManager(tokenizer=tokenizer, num_examine=1, process_reward_enable=False)
 
     resource_pool_manager = ResourcePoolManager(resource_pool_spec=resource_pool_spec, mapping=mapping)
     trainer = RayPPOTrainer(config=config,
